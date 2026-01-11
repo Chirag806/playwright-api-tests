@@ -66,11 +66,15 @@ Click on the image above to watch the tutorials. -->
    cd TestAutomationFramework_YT_Rajat_API_Playwright_JS
    ```
 
-3. **Install dependencies:**
-
-   ```bash
-   npm install
-   ```
+3. **To detect latest versions:**
+  ```bash
+  npx npm-check-updates
+  ```
+4. **To upgrade package.json to latest versions:**
+  ```bash
+  npx npm-check-updates -u
+  npm install
+  ```
 
 ## 🚀 Running Tests
 
@@ -122,8 +126,9 @@ The tests follow a modular and maintainable structure:
 
 ## ⚙️ Configuration
 
-- Modify `playwright.config.js` for playwright configuration settings such as
-  - `baseURL`
+- Modify `playwright.config.js` for configuration settings such as
+  - `BASE_URL`
+  - `APP_TOKEN`
   - `testDir`
   - `reporter`
 

@@ -8,7 +8,8 @@ class TokenUtils {
    * Returns the API token to be used in authenticated requests.
    */
   getToken() {
-      return 'reqres-free-v1';
+      // return 'reqres-free-v1';
+      return process.env.APP_TOKEN;
     }
   }
   

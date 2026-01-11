@@ -11,6 +11,7 @@
     "tests:Tag:SANITY": "npx playwright test --grep=@sanity",
     "tests:Tag:REGRESSION": "npx playwright test --grep=@regression",
 
+    "COMMENT": "Use below ones to change BASE_URL at runtime",
     "tests:DEV": "BASE_URL=https://www.dev-reqres.in/api/ npx playwright test",
     "tests:PRE-PROD": "BASE_URL=https://www.pre-prod-reqres.in/api/ npx playwright test",
     "tests:PROD": "BASE_URL=https://reqres.in/api/ npx playwright test"
@@ -20,8 +21,8 @@
   "author": "Rajat Verma",
   "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.41.2",
-    "@types/node": "^20.11.16",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.6",
     "ajv": "^8.17.1"
   }
 }
