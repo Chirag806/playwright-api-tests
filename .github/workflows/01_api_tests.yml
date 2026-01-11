@@ -16,8 +16,13 @@ on:
     branches: [ main, master ]
 
 jobs:
+
   # Job for running Playwright tests
   api_tests:
+
+    # To use application token via GitHub secrets 
+    env:
+      APP_TOKEN: ${{ secrets.APP_TOKEN }}
 
     # Set a maximum timeout for the job
     timeout-minutes: 30
