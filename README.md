@@ -114,6 +114,7 @@ The tests follow a modular and maintainable structure:
 |     |-- SchemaUtils.js
 |     |-- TokenUtils.js
 |     |-- VerificationUtils.js
+|-- .env.example
 |-- .gitignore
 |-- package.json
 |-- playwright.config.js
@@ -126,11 +127,15 @@ The tests follow a modular and maintainable structure:
 
 ## ⚙️ Configuration
 
-- Modify `playwright.config.js` for configuration settings such as
+- Change `.env.example` to `.env` and modify configuration settings such as
   - `BASE_URL`
   - `APP_TOKEN`
+
+- Modify `playwright.config.js` for playwright configuration settings such as
   - `testDir`
   - `reporter`
+  - `retries`
+  - `trace`
 
 ## 🔄 Continuous Integration
 
