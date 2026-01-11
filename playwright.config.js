@@ -5,14 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// require('dotenv').config();
-
-// ✅ Define env variables here
-
-// API token for authenticated requests
-// Step 1: Sign in to https://reqres.in and Generate your API key
-// Step 2: Replace the placeholder below with your actual key
-process.env.APP_TOKEN = 'YOUR_API_KEY_HERE';
+require('dotenv').config(); // ✅ Loads .env automatically
 
 /**
  * @see https://playwright.dev/docs/test-configuration
@@ -35,9 +28,10 @@ export default defineConfig({
 
     /* Base URL to use in actions like `await page.goto('/')`. */
     // baseURL: 'http://127.0.0.1:3000',
-    baseURL: process.env.BASE_URL || 'https://reqres.in/api/', 
+    // baseURL: process.env.BASE_URL || 'https://reqres.in/api/', 
     // BASE_URL=https://www-prod.saucedemo.com npx playwright test
-     
+    baseURL: process.env.BASE_URL,
+    
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
   },

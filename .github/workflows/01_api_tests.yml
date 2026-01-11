@@ -20,7 +20,8 @@ jobs:
   # Job for running Playwright tests
   api_tests:
 
-    # To use application token via GitHub secrets 
+    # Environment variables required during test execution
+    # APP_TOKEN is securely fetched from GitHub Secrets; used for authenticating API requests inside Playwright tests    
     env:
       APP_TOKEN: ${{ secrets.APP_TOKEN }}
 
