@@ -5,6 +5,7 @@ import RequestUtils from '../utils/RequestUtils';
 import ResponseUtils from '../utils/ResponseUtils';
 import VerificationUtils from '../utils/VerificationUtils';
 import SchemaUtils from '../utils/SchemaUtils';
+import TagUtils from '../utils/TagUtils';
 
 /**
  * Test suite for API endpoints related to user login.
@@ -16,9 +17,9 @@ test.describe('Login', () => {
   
   /**
    * Test to login user successfully using a POST request.
-   * @tags {regression, sanity}
+   * @tags {regression, sanity, bvt}
    */
-  test('POST Request - Login Successful. @regression @sanity', async ({ request }) => {
+  test('POST Request - Login Successful.', {tag: [TagUtils.REGRESSION, TagUtils.SANITY, TagUtils.BVT ]}, async ({ request }) => {
 
     // Make a request to the API endpoint
     const response = await RequestUtils.post(request, loginEndpoint, RequestBodyUtils.LOGIN_SUCCESSFUL);
@@ -35,9 +36,9 @@ test.describe('Login', () => {
 
   /**
    * Test to login a user unsuccessfully with missing password using a POST request.
-   * @tags {regression}
+   * @tags {regression, sanity}
    */
-  test('POST Request - Login Unsuccessful. @regression', async ({ request }) => {
+  test('POST Request - Login Unsuccessful.', {tag: [TagUtils.REGRESSION, TagUtils.SANITY ]}, async ({ request }) => {
 
     // Make a request to the API endpoint
     const response = await RequestUtils.post(request, loginEndpoint, RequestBodyUtils.LOGIN_UNSUCCESSFUL);

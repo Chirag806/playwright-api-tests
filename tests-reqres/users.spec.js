@@ -5,6 +5,7 @@ import RequestUtils from '../utils/RequestUtils';
 import ResponseUtils from '../utils/ResponseUtils';
 import VerificationUtils from '../utils/VerificationUtils';
 import SchemaUtils from '../utils/SchemaUtils';
+import TagUtils from '../utils/TagUtils';
 
 /**
  * Test suite for API endpoints related to user management.
@@ -21,7 +22,7 @@ test.describe('Users', () => {
    * Test to retrieve user details with a GET request.
    * @tags {regression}
    */
-  test('GET Request - Get User Details. @regression ', async ({ request }) => {
+  test('GET Request - Get User Details. ', {tag: [TagUtils.REGRESSION ]}, async ({ request }) => {
 
     // Make a request to the API endpoint
     const response = await RequestUtils.get(request, singleUserEndpoint);
@@ -42,7 +43,7 @@ test.describe('Users', () => {
    * Test to create a new user with a POST request.
    * @tags {regression, sanity}
    */
-  test('POST Request - Create New User. @regression @sanity', async ({ request }) => {
+  test('POST Request - Create New User.', {tag: [TagUtils.REGRESSION, TagUtils.SANITY ]}, async ({ request }) => {
 
     // Make a request to the API endpoint
     const response = await RequestUtils.post(request, userEndpoint, RequestBodyUtils.USER_CREATE);
@@ -62,7 +63,7 @@ test.describe('Users', () => {
    * Test to update a user with a PUT request.
    * @tags {regression, sanity}
    */
-  test('PUT Request - Update User. @regression @sanity', async ({ request }) => {
+  test('PUT Request - Update User. ', {tag: [TagUtils.REGRESSION, TagUtils.SANITY ]}, async ({ request }) => {
 
     // Make a request to the API endpoint
     const response = await RequestUtils.put(request, singleUserEndpoint, RequestBodyUtils.USER_UPDATE);
@@ -84,7 +85,7 @@ test.describe('Users', () => {
    * Test to delete a user with a DELETE request.
    * @tags {regression}
    */
-  test('DELETE Request - Delete User. @regression', async ({ request }) => {
+  test('DELETE Request - Delete User.', {tag: [TagUtils.REGRESSION ]}, async ({ request }) => {
  
     // Make a request to the API endpoint
     const response = await RequestUtils.delete(request, singleUserEndpoint);
@@ -98,7 +99,7 @@ test.describe('Users', () => {
    * Test to verify the response when attempting to get a single user that is not found.
    * @tags {regression}
    */
-  test('GET Request - SINGLE USER NOT FOUND. @regression', async ({ request }) => {
+  test('GET Request - SINGLE USER NOT FOUND.', {tag: [TagUtils.REGRESSION ]}, async ({ request }) => {
 
     // Make a request to the API endpoint
     const response = await RequestUtils.get(request, singleUserNotFoundEndpoint);
@@ -112,7 +113,7 @@ test.describe('Users', () => {
    * Test to verify the response when listing users.
    * @tags {regression}
    */
-  test('GET Request - LIST USERS. @regression', async ({ request }) => {
+  test('GET Request - LIST USERS.', {tag: [TagUtils.REGRESSION ]}, async ({ request }) => {
 
     // Make a request to the API endpoint
     const response = await RequestUtils.get(request, listUsersEndpoint);
@@ -141,7 +142,7 @@ test.describe('Users', () => {
    * Test to update a user with a PATCH request.
    * @tags {regression, sanity}
    */
-  test('PATCH Request - Update User. @regression @sanity', async ({ request }) => {
+  test('PATCH Request - Update User.', {tag: [TagUtils.REGRESSION, TagUtils.SANITY ]}, async ({ request }) => {
 
     // Make a request to the API endpoint
     const response = await RequestUtils.patch(request, singleUserEndpoint, RequestBodyUtils.USER_UPDATE_PATCH);

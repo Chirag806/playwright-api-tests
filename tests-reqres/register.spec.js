@@ -5,6 +5,7 @@ import RequestUtils from '../utils/RequestUtils';
 import ResponseUtils from '../utils/ResponseUtils';
 import VerificationUtils from '../utils/VerificationUtils';
 import SchemaUtils from '../utils/SchemaUtils';
+import TagUtils from '../utils/TagUtils';
 
 /**
  * Test suite for API endpoints related to user registration.
@@ -18,7 +19,7 @@ test.describe('Register', () => {
    * Test to register a new user successfully using a POST request.
    * @tags {regression}
    */
-  test('POST Request - Register Successful. @regression', async ({ request }) => {
+  test('POST Request - Register Successful.', {tag: [TagUtils.REGRESSION]}, async ({ request }) => {
 
     // Make a request to the API endpoint
     const response = await RequestUtils.post(request, registerEndpoint, RequestBodyUtils.REGISTER_SUCCESSFUL);
@@ -39,7 +40,7 @@ test.describe('Register', () => {
    * Test to register a new user unsuccessfully with missing password using a POST request.
    * @tags {regression}
    */
-  test('POST Request - Register Unsuccessful. @regression', async ({ request }) => {
+  test('POST Request - Register Unsuccessful.', {tag: [TagUtils.REGRESSION ]}, async ({ request }) => {
 
     // Make a request to the API endpoint
     const response = await RequestUtils.post(request, registerEndpoint, RequestBodyUtils.REGISTER_UNSUCCESSFUL);
